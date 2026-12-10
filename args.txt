@@ -1,0 +1,11 @@
+# 512K + k8v4 (当前)
+--pack <DATA>/packs/qwen4-35b-a3b-ud-iq4_xs --native <MODELS>/trunk40-UD-IQ4_XS.gguf --native-dense-gguf <MODELS>/trunk40-UD-IQ4_XS.gguf --ple-gguf <MODELS>/Qwen4-35B-A3B-PLE-Q8_0.gguf --expert-profile <MODELS>/expert-profile-40x256.bin --expert-cache auto --conversation-cache-mib 512 --vram-reserve-mib 512 --resident-budget-gib 16.2 --suffix-draft 3 --draft-conf 0.5 --pool-workers 7 --adapt-async 1 --prompt-cache 2 --prefill auto --kv-resident 20480 --max-context 524288 --kv k8v4
+
+# env
+STRATA_KV_GROW=0
+STRATA_RAM_KEEP_GIB=3
+STRATA_RESIDENT_HEADROOM_GIB=3
+STRATA_RESIDENT_PIN=0
+
+# user_args
+--vram-reserve-mib 512 --ram-keep-gib 3 --resident-budget-gib 16.2 --draft-conf 0.50 --adapt-async 1 --pool-workers 7
